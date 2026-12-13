@@ -19,7 +19,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /hatranggems.infinityfreeapp.com/htdocs/wp-content/plugins/minhngoc-ecommerce-suite/
+          server-dir: /HaTrangGems.infinityfreeapp.com/htdocs/wp-content/plugins/minhngoc-ecommerce-suite/
           exclude: |
             **/.git*
             **/.git*/**
