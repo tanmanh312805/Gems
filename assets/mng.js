@@ -276,3 +276,57 @@
 		if (sel) { sel.value = ni(parseFloat(range.value)) + 'mm'; sel.dispatchEvent(new Event('change', { bubbles: true })); }
 	});
 })();
+
+/* Đánh giá nội dung */
+(function () {
+	var box = document.querySelector('.mng-rate');
+	if (!box || !window.MNG_AJAX) return;
+	var id = box.getAttribute('data-post'), key = 'mng_rated_' + id;
+	var sum = box.querySelector('.mng-rate__sum');
+	if (localStorage.getItem(key)) { box.classList.add('is-done'); }
+	box.querySelectorAll('button').forEach(function (b) {
+		b.addEventListener('click', function () {
+			if (localStorage.getItem(key)) return;
+			var v = b.getAttribute('data-v'), fd = new FormData();
+			fd.append('action', 'mng_rate_content'); fd.append('nonce', MNG_AJAX.nonce); fd.append('post', id); fd.append('v', v);
+			fetch(MNG_AJAX.url, { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (d) {
+				if (!d.success) return;
+				localStorage.setItem(key, v); box.classList.add('is-done');
+				sum.textContent = 'Cảm ơn bạn! ' + d.data.pct + '% người đọc thấy hữu ích (' + (d.data.yes + d.data.no) + ' lượt).';
+				if (typeof gtag === 'function') gtag('event', 'content_rating', { value: v === 'yes' ? 1 : 0, content_id: id });
+			});
+		});
+	});
+})();
+
+/* Remarketing: sự kiện gtag + khối "Bạn vừa xem" */
+(function () {
+	var g = function (n, p) { if (typeof gtag === 'function') gtag('event', n, p); };
+	if (window.jQuery) {
+		jQuery(document.body).on('added_to_cart', function (e, f, h, btn) {
+			var el = btn && btn[0] ? btn[0] : null;
+			g('add_to_cart', { currency: 'VND', items: [{ item_id: el ? (el.getAttribute('data-product_sku') || el.getAttribute('data-product_id')) : '' }] });
+		});
+	}
+	if (document.body.classList.contains('woocommerce-checkout') && !document.body.classList.contains('woocommerce-order-received')) g('begin_checkout', { currency: 'VND' });
+	if (document.body.classList.contains('woocommerce-cart')) g('view_cart', { currency: 'VND' });
+
+	var KEY = 'mng_recent', list = [];
+	try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (x) { list = []; }
+	var t = document.querySelector('h1.product_title');
+	if (t && document.body.classList.contains('single-product')) {
+		var og = document.querySelector('meta[property="og:image"]'), pr = document.querySelector('.summary .price');
+		var item = { u: location.pathname + location.search, t: t.textContent.trim(), i: og ? og.content : '', p: pr ? pr.textContent.replace(/\s+/g, ' ').trim() : '' };
+		list = list.filter(function (x) { return x.u !== item.u; }); list.unshift(item); list = list.slice(0, 6);
+		try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (x) {}
+	}
+	var show = list.filter(function (x) { return x.u !== location.pathname + location.search; }).slice(0, 4);
+	var anchor = document.querySelector('.mng-footer, footer#footer, #footer');
+	if (show.length && anchor && !document.body.classList.contains('woocommerce-checkout')) {
+		var s = document.createElement('section'); s.className = 'mng-recent';
+		s.innerHTML = '<div class="mng-recent__in"><h3>Bạn vừa xem</h3><div class="mng-recent__grid">' + show.map(function (x) {
+			return '<a href="' + x.u + '">' + (x.i ? '<img src="' + x.i + '" alt="" loading="lazy">' : '') + '<span>' + x.t.replace(/\(.*\)/, '') + '</span><em>' + x.p + '</em></a>';
+		}).join('') + '</div></div>';
+		anchor.parentNode.insertBefore(s, anchor);
+	}
+})();

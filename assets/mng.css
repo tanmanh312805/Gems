@@ -768,3 +768,28 @@ body:not(.mng-fullpage) .hero-section .page-description, body:not(.mng-fullpage)
 @media (max-width: 1000px) { .mng-about-intro, .mng-values { grid-template-columns: 1fr; } .mng-about-stats, .mng-timeline { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .mng-about-stats, .mng-timeline { grid-template-columns: 1fr; } }
 .mng-about-stats b span { font: inherit; color: inherit; font-size: inherit; }
+
+/* Logo trên header */
+.site-title a::before { content: ""; display: inline-block; width: 1.6em; height: 1.6em; margin-right: .45em; vertical-align: -.35em; background: url("logo/logo-mark.svg") center / contain no-repeat; letter-spacing: 0; }
+@media (max-width: 760px) { .site-title a::before { width: 1.5em; height: 1.5em; } }
+
+/* Đánh giá nội dung */
+.mng-rate { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; justify-content: space-between; margin: 40px 0 8px; padding: 22px 26px; border-radius: 16px; background: var(--mng-cream); border: 1px solid var(--mng-line); }
+.mng-rate strong { display: block; color: var(--mng-jade); font-size: 1.05rem; }
+.mng-rate__sum { display: block; color: var(--mng-muted); font-size: .88rem; margin-top: 2px; }
+.mng-rate__btns { display: flex; gap: 10px; }
+.mng-rate__btns button { cursor: pointer; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--mng-jade); background: #fff; color: var(--mng-jade); font-weight: 600; transition: all .25s; }
+.mng-rate__btns button:hover { background: var(--mng-jade); color: #fff; }
+.mng-rate.is-done .mng-rate__btns { display: none; }
+
+/* Bạn vừa xem (remarketing trên site) */
+.mng-recent { background: var(--mng-cream); padding: 44px 24px; border-top: 1px solid var(--mng-line); }
+.mng-recent__in { max-width: 1160px; margin: 0 auto; }
+.mng-recent h3 { font-size: 1.8rem; color: var(--mng-jade); margin: 0 0 18px; }
+.mng-recent__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mng-recent__grid a { display: block; background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid var(--mng-line); text-decoration: none; transition: transform .3s; }
+.mng-recent__grid a:hover { transform: translateY(-4px); }
+.mng-recent__grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.mng-recent__grid span { display: block; padding: 10px 14px 0; color: var(--mng-ink); font-size: .88rem; line-height: 1.35; }
+.mng-recent__grid em { display: block; padding: 4px 14px 14px; color: var(--mng-cta-2); font-style: normal; font-weight: 600; font-size: .88rem; }
+@media (max-width: 760px) { .mng-recent__grid { grid-template-columns: repeat(2, 1fr); } }
