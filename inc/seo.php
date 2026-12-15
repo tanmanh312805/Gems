@@ -10,6 +10,7 @@ class MNG_SEO {
 		add_filter( 'wpseo_schema_graph_pieces', array( __CLASS__, 'pieces' ), 11, 2 );
 		add_filter( 'wpseo_schema_organization', array( __CLASS__, 'organization' ) );
 		add_action( 'wp_head', array( __CLASS__, 'head' ), 3 );
+		add_filter( 'wpseo_metadesc', array( __CLASS__, 'metadesc' ) );
 		add_filter( 'wp_get_attachment_image_attributes', array( __CLASS__, 'img_attrs' ), 10, 2 );
 	}
 
@@ -51,6 +52,13 @@ class MNG_SEO {
 	public static function img_attrs( $a, $att ) {
 		if ( empty( $a['alt'] ) ) { $a['alt'] = trim( wp_strip_all_tags( get_the_title( $att ) ) ) . ' - Hà Trang Gems'; }
 		return $a;
+	}
+
+	public static function metadesc( $d ) {
+		if ( is_front_page() ) {
+			return 'Vòng ngọc bích, vòng ngọc cẩm thạch trắng, xanh lý, phỉ thúy Type A chuẩn kiểm định. Ảnh thật 100%, đổi ni 7 ngày, VietQR hoặc COD toàn quốc.';
+		}
+		return mb_strlen( $d ) > 158 ? rtrim( mb_substr( $d, 0, 155 ) ) . '...' : $d;
 	}
 }
 MNG_SEO::init();
