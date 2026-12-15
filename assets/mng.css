@@ -744,3 +744,27 @@ body:not(.mng-fullpage) .hero-section .page-description, body:not(.mng-fullpage)
 	.mng-fstage__mobile-pip span { display: block; font-size: .64rem; padding: 3px 4px; color: var(--mng-gold-2); font-weight: 600; }
 	.mng-trustcards { margin-top: 24px; }
 }
+
+/* Trang Giới thiệu */
+.mng-about-intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.mng-about-intro__img img { width: 100%; border-radius: 24px; box-shadow: 0 40px 70px -40px rgba(6, 43, 34, .7); display: block; }
+.mng-about-intro__txt h2 { font-size: clamp(2.1rem, 3.8vw, 3.2rem); margin: 6px 0 16px; color: var(--mng-jade); }
+.mng-about-intro__txt p { color: var(--mng-muted); line-height: 1.75; }
+.mng-about-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; margin-top: 8px; }
+.mng-about-stats b { display: block; font: 600 clamp(2.6rem, 5vw, 4rem)/1.05 var(--mng-serif); color: var(--mng-gold-2); }
+.mng-about-stats span { color: #C9E3D5; font-size: .92rem; }
+.mng-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; position: relative; }
+.mng-tl { background: #fff; border: 1px solid var(--mng-line); border-radius: 20px; padding: 28px 24px; position: relative; }
+.mng-tl b { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #F2603E, #D63B1D); color: #fff; font: 600 1.15rem var(--mng-serif); margin-bottom: 14px; }
+.mng-tl h3 { font-size: 1.4rem; color: var(--mng-jade); margin: 0 0 8px; }
+.mng-tl p { margin: 0; font-size: .92rem; color: var(--mng-muted); }
+.mng-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.mng-value { padding: 34px 30px; border-radius: 20px; background: var(--mng-cream); border-top: 4px solid var(--mng-cta); }
+.mng-value h3 { font-size: 1.6rem; color: var(--mng-jade); margin: 0 0 10px; }
+.mng-value p { margin: 0; color: var(--mng-muted); }
+.mng-cta-band { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: clamp(28px, 4vw, 48px); border-radius: 24px; background: linear-gradient(135deg, #0B5D45, #062B22); }
+.mng-cta-band h2 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0 0 6px; }
+.mng-cta-band p { color: #C9E3D5; margin: 0; }
+@media (max-width: 1000px) { .mng-about-intro, .mng-values { grid-template-columns: 1fr; } .mng-about-stats, .mng-timeline { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .mng-about-stats, .mng-timeline { grid-template-columns: 1fr; } }
+.mng-about-stats b span { font: inherit; color: inherit; font-size: inherit; }
