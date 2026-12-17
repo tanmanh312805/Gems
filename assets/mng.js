@@ -325,7 +325,7 @@
 	if (show.length && anchor && !document.body.classList.contains('woocommerce-checkout')) {
 		var s = document.createElement('section'); s.className = 'mng-recent';
 		s.innerHTML = '<div class="mng-recent__in"><h3>Bạn vừa xem</h3><div class="mng-recent__grid">' + show.map(function (x) {
-			return '<a href="' + x.u + '">' + (x.i ? '<img src="' + x.i + '" alt="" loading="lazy">' : '') + '<span>' + x.t.replace(/\(.*\)/, '') + '</span><em>' + x.p + '</em></a>';
+			return '<a href="' + x.u + '">' + (x.i ? '<img src="' + x.i + '" alt="' + x.t.replace(/\(.*\)/, '').replace(/"/g, '').trim() + '" loading="lazy">' : '') + '<span>' + x.t.replace(/\(.*\)/, '') + '</span><em>' + x.p + '</em></a>';
 		}).join('') + '</div></div>';
 		anchor.parentNode.insertBefore(s, anchor);
 	}

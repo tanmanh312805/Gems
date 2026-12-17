@@ -43,3 +43,20 @@ add_filter( 'wp_get_attachment_image_attributes', function ( $attr ) {
 	}
 	return $attr;
 }, 99 );
+
+/** Sửa tên miền cũ còn sót trong toàn bộ trang (kể cả JSON-LD của Yoast, dạng http:\/\/...). */
+add_action( 'template_redirect', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	ob_start( function ( $buf ) {
+		if ( false === strpos( $buf, 'hatranggems.infinityfreeapp.com' ) ) {
+			return $buf;
+		}
+		$home = untrailingslashit( home_url() );
+		$esc  = str_replace( '/', '\/', $home );
+		$buf  = preg_replace( '#https?:\\\\/\\\\/hatranggems\.infinityfreeapp\.com#i', $esc, $buf );
+		$buf  = preg_replace( '#https?://hatranggems\.infinityfreeapp\.com#i', $home, $buf );
+		return $buf;
+	} );
+}, 0 );
