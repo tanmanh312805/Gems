@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once plugin_dir_path( __FILE__ ) . 'inc/story.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/seo.php';
 require_once plugin_dir_path( __FILE__ ) . 'inc/extras.php';
+require_once plugin_dir_path( __FILE__ ) . 'inc/fixes.php';
 
 class MinhNgoc_Ecommerce_Suite {
 
